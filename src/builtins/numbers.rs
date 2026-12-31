@@ -19,17 +19,12 @@ use crate::*;
 use anyhow::{bail, Result};
 use num_traits::FromPrimitive as _;
 
-#[cfg(feature = "std")]
-use rand::RngExt;
-
 pub fn register(m: &mut builtins::BuiltinsMap<&'static str, builtins::BuiltinFcn>) {
     m.insert("abs", (abs, 1));
     m.insert("ceil", (ceil, 1));
     m.insert("floor", (floor, 1));
     m.insert("numbers.range", (range, 2));
     m.insert("numbers.range_step", (range_step, 3));
-    #[cfg(feature = "std")]
-    m.insert("rand.intn", (intn, 2));
     m.insert("round", (round, 1));
 }
 
@@ -196,22 +191,4 @@ fn round(span: &Span, params: &[Ref<Expr>], args: &[Value], _strict: bool) -> Re
     Ok(Value::from(
         ensure_numeric(name, &params[0], &args[0])?.round(),
     ))
-}
-
-#[cfg(feature = "std")]
-fn intn(span: &Span, params: &[Ref<Expr>], args: &[Value], _strict: bool) -> Result<Value> {
-    let fcn = "rand.intn";
-    ensure_args_count(span, fcn, params, args, 2)?;
-    let _ = crate::builtins::utils::ensure_string(fcn, &params[0], &args[0])?;
-    let n = ensure_numeric(fcn, &params[0], &args[1])?;
-
-    Ok(match n.as_u64() {
-        Some(0) => Value::from(0u64),
-        Some(n) => {
-            // TODO: bounds checking; arbitrary precision
-            let v = rand::rng().random_range(0..n);
-            Value::from(v)
-        }
-        _ => Value::Undefined,
-    })
 }

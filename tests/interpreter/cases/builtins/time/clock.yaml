@@ -55,10 +55,9 @@ cases:
       - |
         package test
 
-        a := time.clock([1703444325734390000, "Local"]) != null
+        a := time.clock([1703444325734390000, "Local"])
     query: data.test
-    want_result:
-      a: true
+    error: "failed to parse timezone"
 
   - note: invalid-type
     data: {}

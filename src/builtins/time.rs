@@ -15,7 +15,7 @@ use crate::*;
 use anyhow::{bail, Result};
 
 use chrono::{
-    DateTime, Datelike, Days, FixedOffset, Local, Months, SecondsFormat, TimeZone, Timelike, Utc,
+    DateTime, Datelike, Days, FixedOffset, Months, SecondsFormat, TimeZone, Timelike, Utc,
     Weekday,
 };
 use chrono_tz::Tz;
@@ -29,7 +29,6 @@ pub fn register(m: &mut builtins::BuiltinsMap<&'static str, builtins::BuiltinFcn
     m.insert("time.date", (date, 1));
     m.insert("time.diff", (diff, 2));
     m.insert("time.format", (format, 1));
-    m.insert("time.now_ns", (now_ns, 0));
     m.insert("time.parse_duration_ns", (parse_duration_ns, 1));
     m.insert("time.parse_ns", (parse_ns, 2));
     m.insert("time.parse_rfc3339_ns", (parse_rfc3339_ns, 1));
@@ -132,13 +131,6 @@ fn format(span: &Span, params: &[Ref<Expr>], args: &[Value], _strict: bool) -> R
     };
 
     Ok(Value::String(result.into()))
-}
-
-fn now_ns(span: &Span, params: &[Ref<Expr>], args: &[Value], strict: bool) -> Result<Value> {
-    let name = "time.now_ns";
-    ensure_args_count(span, name, params, args, 0)?;
-
-    safe_timestamp_nanos(span, strict, Utc::now().timestamp_nanos_opt())
 }
 
 fn parse_duration_ns(
@@ -251,7 +243,7 @@ fn parse_epoch(
 
                 let datetime = match tz.as_ref() {
                     "UTC" | "" => Utc.timestamp_nanos(ns).fixed_offset(),
-                    "Local" => Local.timestamp_nanos(ns).fixed_offset(),
+                    // "Local" is not a zone name here: it would depend on the host.
                     _ => {
                         let tz: Tz = match tz.parse() {
                             Ok(tz) => tz,

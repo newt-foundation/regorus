@@ -1410,13 +1410,13 @@ impl Interpreter {
                     let mut target = format_path_components(&path)?;
 
                     let mut target_is_function = self.lookup_function_by_name(&target).is_some()
-                        || Self::is_builtin(wm.refr.span(), &target);
+                        || self.is_builtin_or_extension(wm.refr.span(), &target);
 
                     let root = path.first().map(PathComponent::value).unwrap_or_default();
                     if !target_is_function && root != "data" && root != "input" {
                         // target must be a function.
                         if self.lookup_function_by_name(&target).is_none()
-                            && !Self::is_builtin(wm.refr.span(), &target)
+                            && !self.is_builtin_or_extension(wm.refr.span(), &target)
                         {
                             // Prefix target with current module path.
                             target = format!("{}.{}", self.current_module_path, target);
@@ -2713,6 +2713,10 @@ impl Interpreter {
 
     fn is_builtin(span: &Span, path: &str) -> bool {
         path == "print" || matches!(Self::lookup_builtin(span, path), Ok(Some(_)))
+    }
+
+    fn is_builtin_or_extension(&self, span: &Span, path: &str) -> bool {
+        self.extensions.contains_key(path) || Self::is_builtin(span, path)
     }
 
     fn to_printable(root: &Value, s: &mut String) -> Result<()> {

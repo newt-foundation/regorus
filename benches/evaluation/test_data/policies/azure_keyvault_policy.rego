@@ -17,7 +17,7 @@ allow if {
     input.principal.appId != ""
     input.resource.properties.enableSoftDelete == true
     input.resource.properties.enablePurgeProtection == true
-    time.now_ns() - input.principal.createdTime < 31536000000000000  # Less than 1 year old
+    1767225600000000000 - input.principal.createdTime < 31536000000000000  # Less than 1 year old
 }
 
 allow if {

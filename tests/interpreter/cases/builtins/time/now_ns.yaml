@@ -2,28 +2,23 @@
 # Licensed under the MIT License.
 
 cases:
-  - note: now-is-greater-than-2009
+  - note: not-available
     data: {}
     modules:
       - |
         package test
 
-        a := time.now_ns() > 1257894000000000000
+        x := time.now_ns()
     query: data.test
-    want_result:
-      a: true
+    error: "could not find function time.now_ns"
 
-  - note: now-is-cached
+  - note: not-available-in-negation
     data: {}
     modules:
       - |
         package test
 
-        a := res {
-          first := time.now_ns()
-          second := time.now_ns()
-          res := second == first
-        }
+        default x := false
+        x { not time.now_ns() > 0 }
     query: data.test
-    want_result:
-      a: true
+    error: "could not find function time.now_ns"

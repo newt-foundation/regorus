@@ -54,7 +54,7 @@ cache = ["dep:lru"]
 rvm = ["dep:postcard", "dep:indexmap"]
 semver = ["dep:semver"]
 allocator-memory-limits = ["std", "mimalloc", "mimalloc/allocator-memory-limits"]
-std = ["rand/std", "rand/std_rng", "serde_json/std", "indexmap?/std", "msvc_spectre_libs", "dep:parking_lot", "vstd/std" ]
+std = ["serde_json/std", "indexmap?/std", "msvc_spectre_libs", "dep:parking_lot", "vstd/std" ]
 time = ["dep:chrono", "dep:chrono-tz"]
 uuid = ["dep:uuid"]
 urlquery = ["dep:url", "dep:percent-encoding"]
@@ -112,7 +112,6 @@ newton-time = ["dep:chrono", "std"]
 
 # This feature enables some testing utils for OPA tests.
 opa-testutil = []
-rand = ["dep:rand"]
 
 [dependencies]
 anyhow = { version = "1.0.102", default-features = false }
@@ -134,7 +133,7 @@ regex = {version = "1.12.3", optional = true, default-features = false }
 semver = {version = "1.0.28", optional = true, default-features = false }
 url = { version = "2.5.4", optional = true }
 percent-encoding = { version = "2.3", optional = true, default-features = false, features = ["alloc"] }
-uuid = { version = "1.22.0", default-features = false, features = ["v4", "fast-rng"], optional = true }
+uuid = { version = "1.22.0", default-features = false, optional = true }
 jsonschema = { version = "0.60.1", default-features = false, optional = true }
 chrono = { version = "0.4.44", optional = true }
 chrono-tz = { version = "0.10.1", optional = true }
@@ -142,8 +141,6 @@ ipnet = { version = "2.12.0", optional = true, default-features = false }
 icu_casemap = { version = "2.1", optional = true, default-features = false, features = ["compiled_data"] }
 
 yaml_serde = { version = "0.10", default-features = false, optional = true }
-# Specify thread_rng for in order to use random_range
-rand = { version = "0.10.0", default-features = false, features = ["thread_rng"], optional = true }
 
 # Causes the project to link with the Spectre-mitigated CRT and libs.
 msvc_spectre_libs = { version = ">=0.1, <0.3", features = ["error"], optional = true }
