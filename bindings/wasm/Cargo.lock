@@ -707,7 +707,6 @@ dependencies = [
  "parking_lot",
  "percent-encoding",
  "postcard",
- "rand",
  "regex",
  "semver",
  "serde",

@@ -21,6 +21,9 @@ const OPA_BRANCH: &str = "v1.2.0";
 const PARTIAL_OBJECT_OVERRIDE_NOTE: &str =
     "regression/partial-object override, different key type, query";
 
+/// OPA builtins that depend on the host, which this crate leaves out.
+const REMOVED_BUILTINS: &[&str] = &["rand.intn", "uuid.rfc4122"];
+
 const OPA_TODO_FOLDERS: &[&str] = &[
     "aggregates",
     "baseandvirtualdocs",
@@ -423,6 +426,17 @@ fn run_opa_tests(opa_tests_dir: String, folders: &[String]) -> Result<()> {
         let test: YamlTest = yaml_serde::from_str(&yaml_str)?;
 
         for mut case in test.cases {
+            if case
+                .modules
+                .iter()
+                .flatten()
+                .chain([&case.query])
+                .any(|text| REMOVED_BUILTINS.iter().any(|name| text.contains(name)))
+            {
+                println!("skipping test of a removed builtin: {}", case.note);
+                continue;
+            }
+
             let is_json_schema_test = case.note.starts_with("json_verify_schema")
                 || case.note.starts_with("json_match_schema");
             let mut skip_rvm_validation = skip_rvm_for_folder;
