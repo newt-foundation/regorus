@@ -4,7 +4,7 @@ default allow := false
 
 # Time-based access control with complex conditions
 business_hours if {
-    hour := time.clock([time.now_ns(), "America/New_York"])[0]
+    hour := time.clock([1767225600000000000, "America/New_York"])[0]
     hour >= 9
     hour < 17
 }

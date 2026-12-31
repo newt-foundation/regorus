@@ -67,8 +67,8 @@ use lazy_static::lazy_static;
 
 pub type BuiltinFcn = (fn(&Span, &[Ref<Expr>], &[Value], bool) -> Result<Value>, u8);
 
-// OPA's `rand.intn` and `uuid.rfc4122`, and the "Local" time zone, are not provided: their result
-// depends on the host.
+// OPA's `rand.intn`, `uuid.rfc4122` and `time.now_ns`, and the "Local" time zone, are not provided:
+// their result depends on the host. An application that needs `time.now_ns` adds it as an extension.
 #[rustfmt::skip]
 lazy_static! {
     pub static ref BUILTINS: BuiltinsMap<&'static str, BuiltinFcn> = {
@@ -127,7 +127,6 @@ lazy_static! {
 pub fn must_cache(path: &str) -> Option<&'static str> {
     match path {
         "opa.runtime" => Some("opa.runtime"),
-        "time.now_ns" => Some("time.now_ns"),
         _ => None,
     }
 }

@@ -22,7 +22,7 @@ const PARTIAL_OBJECT_OVERRIDE_NOTE: &str =
     "regression/partial-object override, different key type, query";
 
 /// OPA builtins that depend on the host, which this crate leaves out.
-const REMOVED_BUILTINS: &[&str] = &["rand.intn", "uuid.rfc4122"];
+const REMOVED_BUILTINS: &[&str] = &["rand.intn", "time.now_ns", "uuid.rfc4122"];
 
 const OPA_TODO_FOLDERS: &[&str] = &[
     "aggregates",

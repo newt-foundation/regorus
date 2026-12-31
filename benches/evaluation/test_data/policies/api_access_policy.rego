@@ -9,5 +9,5 @@ allow if {
     some path in valid_api_paths
     startswith(input.request.path, path)
     input.user.authenticated == true
-    time.now_ns() - input.user.login_time < 86400000000000  # 24 hours in nanoseconds
+    1767225600000000000 - input.user.login_time < 86400000000000  # 24 hours in nanoseconds
 }
