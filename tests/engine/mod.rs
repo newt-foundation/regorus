@@ -1563,6 +1563,32 @@ fn extension() -> Result<()> {
 }
 
 #[test]
+fn with_replaces_an_extension() -> Result<()> {
+    let mut engine = Engine::new();
+    engine.add_policy(
+        "test.rego".to_string(),
+        r#"package test
+           import rego.v1
+
+           now := time.now_ns()
+           value := x if x := time.now_ns() with time.now_ns as 5
+           rule := x if x := now with time.now_ns as 6
+        "#
+        .to_string(),
+    )?;
+    engine.add_extension("time.now_ns".to_string(), 0, Box::new(|_| Ok(1.into())))?;
+
+    for (rule, want) in [("now", 1), ("value", 5), ("rule", 6)] {
+        assert_eq!(
+            engine.eval_rule(format!("data.test.{rule}"))?,
+            Value::from(want),
+            "{rule}"
+        );
+    }
+    Ok(())
+}
+
+#[test]
 fn extension_with_state() -> Result<()> {
     #[derive(Clone)]
     struct Gen {
